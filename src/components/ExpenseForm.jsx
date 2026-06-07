@@ -194,7 +194,7 @@ export default function ExpenseForm({ addExpense }) {
           "
         >
           <Plus className="w-4 h-4" />
-          Add Expense
+             Add Expense
         </button>
       </div>
     </form>
