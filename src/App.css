@@ -1,0 +1,304 @@
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+/* Professional global styles */
+:root {
+  --bg-1: #0b1220; /* page background */
+  --bg-2: #0f1724; /* section bg */
+  --card: #0c1624; /* card background */
+  --muted: #98a0b3;
+  --muted-2: #6b7280;
+  --border: rgba(255,255,255,0.04);
+  --accent-1: #7c3aed;
+  --accent-2: #06b6d4;
+  --accent-green: #10b981;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+html,body,#root{
+  height:100%;
+}
+
+body{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(180deg,var(--bg-1) 0%, #071023 100%);
+  color: #e6eef8;
+}
+
+.bg-app { background: transparent; }
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+  border: 1px solid var(--border);
+}
+
+.muted { color: var(--muted); }
+.muted-2 { color: var(--muted-2); }
+.accent { color: var(--accent-2); }
+
+.btn-primary {
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color: white;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.progress {
+  height: 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span { display:block; height:100%; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); }
+
+@media (max-width: 768px) {
+  .max-w-6xl { padding: 0 16px; }
+}
+
+/* Header styles */
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+.header-left { display:flex; gap:12px; align-items:center; }
+.avatars { display:flex; gap:8px; }
+.av { width:40px; height:40px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; }
+.av-a { background: linear-gradient(90deg,#4f46e5,#06b6d4); color:white; }
+.av-s { background: linear-gradient(90deg,#ef4444,#be185d); color:white; }
+.header-title { font-size:20px; margin:0; font-weight:700; }
+.header-sub { margin:0; color:var(--muted); font-size:13px; }
+.header-badge { background: rgba(255,255,255,0.03); padding:8px 12px; border-radius:999px; color:var(--muted); font-size:13px; }
+
+/* small utility tweaks */
+.text-muted { color: var(--muted); }
+.small { font-size:13px; }
+
+/* Form controls in dark cards */
+.card input,
+.card textarea,
+.card select {
+  background: rgba(255,255,255,0.02);
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.card input::placeholder, .card textarea::placeholder { color: rgba(255,255,255,0.35); }
+.card .btn-primary { box-shadow: 0 6px 18px rgba(7,22,45,0.6); }
+
+/* stat card */
+.stat-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* form inputs that should appear white like screenshot */
+.form-input {
+  background: white !important;
+  color: #0b1220 !important;
+  border: none !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+}
+
+/* meal breakdown tweaks */
+.meal-list .progress { height: 10px; border-radius: 999px; }
+.meal-list .muted { color: var(--muted); }
+
+/* Meal modal */
+.meal-modal .card { max-height: 80vh; overflow: hidden; }
+.meal-modal .muted { color: var(--muted); }
+.meal-modal .border-b { border-bottom: 1px solid rgba(255,255,255,0.03); }
